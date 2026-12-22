@@ -1,22 +1,23 @@
-### Tenet Lab — Subspace Weight Surgery, Low-Bit Quantization & Verifiable AppSec Benchmarks
+### Tenet Lab — Verifiable LLM Weight Surgery, Sparse MoE Compaction & Agent Verification
 
-Open research benchmarks, datasets, and preprints backing **[`tenet-lab`](https://github.com/mrAndreyIsachenko/tenet-lab)** (`pip install tenet-lab`, `Apache-2.0`), the **[Tenet v4](https://huggingface.co/tenet-lab)** Compact MoE & CKA-GGUF model family (`35k+` downloads), and the **Sator Square** agent infrastructure suite ([tenet-lab.org](https://tenet-lab.org) · [hf.co/tenet-lab](https://huggingface.co/tenet-lab)).
+Open-source language-model systems, custom GPU/Metal kernels, and execution-verified security benchmarks developed at **[Tenet Lab](https://tenet-lab.org)** ([`huggingface.co/tenet-lab`](https://huggingface.co/tenet-lab)).
 
-> **Core Engine & CLI (`tenet fit`, `tenet compact`, `tenet inspect`, `tenet audit`):** developed and maintained in **[`mrAndreyIsachenko/tenet-lab`](https://github.com/mrAndreyIsachenko/tenet-lab)** — star and track releases there. This organization hosts standalone evaluation benchmarks and reproducible paper artifacts.
+> **⭐ Flagship Open-Source Compiler & CLI (`pip install tenet-lab`, `Apache-2.0`):** all core development, declarative recipes, and releases live in **[`mrAndreyIsachenko/tenet-lab`](https://github.com/mrAndreyIsachenko/tenet-lab)** — star and track issues/releases there.
 
-#### Open Benchmarks & Datasets (`github.com/tenet-lab` · `hf.co/tenet-lab`)
+---
 
-| Benchmark / Artifact | Repository & Dataset | Paper / DOI | Scope |
+#### 1. Core Compiler, Kernels & Open Checkpoints
+
+| Artifact | Location | Paper / DOI | Scope |
 | :--- | :--- | :--- | :--- |
-| **`SecGym-Eval`** | **[`tenet-lab/SecGym-Eval`](https://github.com/tenet-lab/SecGym-Eval)** · [HF Dataset](https://huggingface.co/datasets/tenet-lab/SecGym-Eval) | [Zenodo `10.5281/zenodo.24945467`](https://doi.org/10.5281/zenodo.24945467) | Deterministic `pytest`-oracle white-box vulnerability patching & `Paired-SAFE` (`0`-FP abstention) benchmark (`80` episodes across `5` CWE families + embargo-safe `GHSA` disclosure ledger) |
-| **`Tenet v4 GGUF & LoRA`** | [HF Model Collection (`8` models)](https://huggingface.co/tenet-lab) | [Zenodo `10.5281/zenodo.24845085`](https://doi.org/10.5281/zenodo.24845085) | `~52%` REAP-compacted Sparse MoE (`Qwen4`/`Qwen3.6` `35B→16B-A3B`, `Gemma-4`, `Inkling-2`) & air-gapped `AppSec Pro` adapters |
+| **`tenet-lab` Compiler & CLI** | **[`mrAndreyIsachenko/tenet-lab`](https://github.com/mrAndreyIsachenko/tenet-lab)** · [PyPI `tenet-lab`](https://pypi.org/project/tenet-lab/) | [Zenodo `10.5281/zenodo.24705522`](https://doi.org/10.5281/zenodo.24705522) | Declarative subspace weight surgery (`Lancet`), `~52%` streaming `REAP` MoE compaction, disaggregated `Host-PLE` memory planning, zero-PyTorch `GGUF` X-ray (`tenet inspect`), and `CKA-GGUF` / `MLX` / `FP8` export |
+| **`Tenet v4` Open Models & LoRAs** | **[`huggingface.co/tenet-lab`](https://huggingface.co/tenet-lab)** (`16` `Apache-2.0` repos) | [Zenodo `10.5281/zenodo.24845085`](https://doi.org/10.5281/zenodo.24845085) | Compact Sparse MoE (`Qwen4` / `Qwen3.6` `35B→16B-A3B` & `12B-A3B`, `Gemma-4-14B-A4B`, `Inkling-2-14B-A3B`) + `Edge` builds (`Qwen3.5-4B`, `Gemma-4-E4B`) + open Stage-2 `SecGym v4` `.gguf` & PEFT LoRA adapters |
+| **CUDA & Metal Kernels** | [`tenet-lab/compact-moe`](https://huggingface.co/kernels/tenet-lab/compact-moe) · [`tenet-lab/quant-snap-lancet`](https://huggingface.co/kernels/tenet-lab/quant-snap-lancet) | [Engram-MoE `v5` PDF](https://tenet-lab.org/papers/engram_moe_v5.pdf) | Pre-built HF Kernel Hub extensions (`CUDA` & Apple `Metal`) for compact MoE expert dispatch and fused block-16 quant-snap subspace projection |
 
-#### Core Engine & Sator Square Developer Suite (`github.com/mrAndreyIsachenko/*`)
+#### 2. Verifiable Code Security Benchmarks & GitHub PR Gate
 
-| Layer | Package | CLI | Scope |
+| Benchmark / Product | Location | Paper / DOI | Scope |
 | :--- | :--- | :--- | :--- |
-| `RETEM` | **[`retem-wire`](https://github.com/mrAndreyIsachenko/retem-wire)** | `retem` | Zero-dependency L7 guard proxy & FinOps harness for coding agents |
-| `EDERE` | **[`edere-eval`](https://github.com/mrAndreyIsachenko/edere-eval)** | `edere` | AST patch verifier & DPO/SFT outcome grader |
-| **`TENET`** | **[`mrAndreyIsachenko/tenet-lab`](https://github.com/mrAndreyIsachenko/tenet-lab)** | `tenet` | Flagship CLI: anchor-orthogonal subspace surgery, streaming MoE compaction, CKA-guided quantization & `tenet audit` |
-| `EREME` | **[`ereme-box`](https://github.com/mrAndreyIsachenko/ereme-box)** | `ereme` | Ephemeral detached `git worktree` & macOS Seatbelt sandbox |
-| `METER` | **[`meter-scan`](https://github.com/mrAndreyIsachenko/meter-scan)** | `meter` | Agent web readiness & DOM protocol scanner |
+| **`SecGym-Eval`** | **[`tenet-lab/SecGym-Eval`](https://github.com/tenet-lab/SecGym-Eval)** · [HF Dataset](https://huggingface.co/datasets/tenet-lab/SecGym-Eval) | [Zenodo `10.5281/zenodo.24945467`](https://doi.org/10.5281/zenodo.24945467) | Polyglot (`Python` + `TypeScript`) execution-gated vulnerability patching & `Paired-SAFE` (`0`-FP abstention) benchmark (`80` episodes + embargo-safe `GHSA` ledger) |
+| **`Stratified-72 v1.1.0`** | [Zenodo Artifact & Paper](https://zenodo.org/records/25492788) · [Scholar Index](https://tenet-lab.org/papers/stratified-72.html) | [Zenodo `10.5281/zenodo.25492788`](https://doi.org/10.5281/zenodo.25492788) | Closed-loop in-repo vulnerability localization & paired-control exploit verification across 6 ecosystems (`38.9%` vs `5.6%` SAST union, `1.0%` ordinary-PR FPR) |
+| **`Edere` Silent PR Gate** | **[`tenet-lab.org/edere.html`](https://tenet-lab.org/edere.html)** (`edere-guard`) | — | Zero-nitpick GitHub App catching silent AI agent test tampering, `Fix-Bypass` regressions, and cross-file `Caller / Sibling` invariant breaks before merge (free for public OSS repos) |
